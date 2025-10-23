@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rineesh Reddy Arani - Personal Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <h1 class="logo" style="color: white;">Rineesh Reddy Arani</h1>
+                <ul class="nav-menu">
+                    <li><a href="{{ url_for('home') }}" class="active">Home</a></li>
+                    <li><a href="{{ url_for('about') }}">About Me</a></li>
+                    <li><a href="{{ url_for('resume') }}">Resume</a></li>
+                    <li><a href="{{ url_for('projects') }}">Projects</a></li>
+                    <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2 class="hero-title">Rineesh Reddy Arani</h2>
+                    <p class="hero-subtitle">Master's in Information Systems • Financial Analyst • Data-Driven Professional</p>
+                    <p class="hero-description">
+                        Graduate student at Indiana University's Kelley School of Business with expertise in 
+                        information systems, financial analysis, and business intelligence. Passionate about 
+                        leveraging technology to drive data-informed decisions and optimize business processes.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="{{ url_for('about') }}" class="btn btn-primary">Learn More About Me</a>
+                        <a href="{{ url_for('projects') }}" class="btn btn-secondary">View My Projects</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-intro">
+            <div class="container">
+                <h3 class="section-title">Quick Introduction</h3>
+                <div class="intro-grid">
+                    <div class="intro-card">
+                        <h4>🎯 Professional Mission</h4>
+                        <p>To bridge the gap between technology and business strategy, utilizing advanced information systems and financial expertise to drive organizational growth and operational excellence.</p>
+                    </div>
+                    <div class="intro-card">
+                        <h4>💡 Core Competencies</h4>
+                        <p>Business Intelligence & Analytics, Financial Modeling & Forecasting, Enterprise Systems Integration, and Strategic Process Optimization across diverse industries.</p>
+                    </div>
+                    <div class="intro-card">
+                        <h4>🚀 Career Aspirations</h4>
+                        <p>Seeking opportunities in management consulting, corporate finance, or business intelligence roles where I can apply my analytical skills and technical knowledge to solve complex business challenges.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Rineesh Reddy Arani. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/rineesh-reddy-arani-/" aria-label="LinkedIn" target="_blank">LinkedIn</a>
+                <a href="mailto:rarani@iu.edu" aria-label="Email">Email</a>
+            </div>
+        </div>
+        <div class="container">
+            <p>Check out the project repository on <a href="https://github.com/rineesh3/AIDD_5.git" target="_blank">GitHub</a>.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile navigation toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

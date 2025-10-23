@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Rineesh Reddy Arani</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <h1 class="logo">Rineesh Reddy Arani</h1>
+                <ul class="nav-menu">
+                    <li><a href="{{ url_for('home') }}">Home</a></li>
+                    <li><a href="{{ url_for('about') }}">About Me</a></li>
+                    <li><a href="{{ url_for('resume') }}" class="active">Resume</a></li>
+                    <li><a href="{{ url_for('projects') }}">Projects</a></li>
+                    <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Resume</h1>
+                <p>Professional experience and qualifications</p>
+                <div class="resume-actions">
+                    <a href="{{ url_for('static', filename='Rineesh_Arani_Final_Resume.pdf') }}" class="btn btn-primary" target="_blank">Download PDF</a>
+                    <a href="{{ url_for('contact') }}" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="resume-content">
+            <div class="container">
+                <div class="resume-grid">
+                    <!-- Contact Information -->
+                    <div class="resume-section">
+                        <h2>Contact Information</h2>
+                        <div class="contact-info">
+                            <p><strong>Email:</strong> rarani@iu.edu</p>
+                            <p><strong>Phone:</strong> (812) 803-5370</p>
+                            <p><strong>Location:</strong> Bloomington, IN</p>
+                            <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/rineesh-reddy-arani-/" target="_blank">linkedin.com/in/rineesh-reddy-arani-/</a></p>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="resume-section">
+                        <h2>Education</h2>
+                        
+                        <div class="education-item">
+                            <h3>Master of Science in Information Systems</h3>
+                            <p class="university">Indiana University, Kelley School of Business – Bloomington, IN</p>
+                            <p class="graduation">Expected Graduation: May 2025</p>
+                            <p class="gpa">Graduate Assistantship: Awarded based on undergraduate academic achievement</p>
+                        </div>
+
+                        <div class="education-item">
+                            <h3>Bachelor of Science in Public and Environmental Affairs</h3>
+                            <p class="university">Indiana University, O'Neill School of Public and Environmental Affairs – Bloomington, IN</p>
+                            <p class="graduation">Graduated: December 2026</p>
+                            <p class="gpa">Major: Public Finance and Budgeting | GPA: 3.50/4.00</p>
+                            <p class="gpa">Volunteer Lead, GHMC Lake Cleanup: Led a 15-member youth team in a Haritha Haram-inspired cleanup, removing 200+ kg of waste and partnering with local officials to promote sustainability</p>
+                        </div>
+                    </div>
+
+                    <!-- Experience -->
+                    <div class="resume-section">
+                        <h2>Professional Experience</h2>
+                        
+                        <div class="experience-item">
+                            <div class="experience-header">
+                                <h3>Operations and Financial Analyst</h3>
+                                <span class="company">Jaswitha Constructions – Hyderabad, India</span>
+                                <span class="duration">May 2024 – August 2024</span>
+                            </div>
+                            <ul>
+                                <li>Addressed delays and high costs in construction workflows by deploying the Stallion Build Tech app, streamlining processes to reduce project timelines by 10% and operational costs by 15%</li>
+                                <li>Overcame inconsistent revenue forecasts, limiting planning by analyzing and modeling monthly sales data, enhancing forecast accuracy by 15% and increasing revenue target attainment by 10%</li>
+                            </ul>
+                        </div>
+
+                        <div class="experience-item">
+                            <div class="experience-header">
+                                <h3>Finance Intern – Treasury Department</h3>
+                                <span class="company">Aurobindo Pharma – Hyderabad, India</span>
+                                <span class="duration">May 2023 – August 2024</span>
+                            </div>
+                            <ul>
+                                <li>Mitigated cash flow uncertainty by analyzing statements and treasury data in Excel, identifying liquidity patterns that improved short-term cash positioning by 15%</li>
+                                <li>Resolved delays and lack of clarity in financial reporting by compiling financial metrics and developing executive dashboards in Excel and PowerPoint, reducing report turnaround time by 20%</li>
+                            </ul>
+                        </div>
+
+                        <div class="experience-item">
+                            <div class="experience-header">
+                                <h3>Accounting Intern</h3>
+                                <span class="company">EIPL Group – Hyderabad, India</span>
+                                <span class="duration">May 2022 – August 2022</span>
+                            </div>
+                            <ul>
+                                <li>Addressed recurring budget overruns by monitoring adherence and supporting financial controls under Chartered Accountant supervision, achieving a 10% reduction in departmental overspending</li>
+                                <li>Eliminated reporting errors by documenting transactions, reconciling accounts, and supporting monthly closing procedures in Excel with 100% accuracy</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Academic Projects -->
+                    <div class="resume-section">
+                        <h2>Academic Projects</h2>
+                        
+                        <div class="experience-item">
+                            <div class="experience-header">
+                                <h3>ERP Sim Supply Chain Simulation</h3>
+                                <span class="company">Indiana University</span>
+                                <span class="duration">April 2025</span>
+                            </div>
+                            <ul>
+                                <li>Prevented product shortages and improved supply efficiency by leading inventory and procurement decisions in a business simulation using SAP, reducing stockouts by 25% and meeting 95% regional demand requirements</li>
+                                <li>Solved lack of demand visibility in a business simulation by building Tableau dashboards to forecast demand and analyze sales patterns, enabling targeted decisions that increased profit margins by 10% across key SKUs</li>
+                            </ul>
+                        </div>
+
+                        <div class="experience-item">
+                            <div class="experience-header">
+                                <h3>Corporate Program Management System</h3>
+                                <span class="company">Indiana University</span>
+                                <span class="duration">July 2025</span>
+                            </div>
+                            <ul>
+                                <li>Streamlined corporate program management in an academic team project by designing workflows that centralized client, cohort, course, and faculty data into a unified system, reducing redundancy and enabling real-time access</li>
+                                <li>Eliminated manual inefficiencies by developing Python scripts with DB connectivity to allocate students, manage drops, and generate reports, supported by an HTML mock-up, SQL schema, and web integration</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Technical Skills -->
+                    <div class="resume-section">
+                        <h2>Technical Skills</h2>
+                        <div class="skills-grid">
+                            <div class="skill-category">
+                                <h3>Business Intelligence & Reporting</h3>
+                                <ul>
+                                    <li>Tableau</li>
+                                    <li>Advanced Excel</li>
+                                    <li>SQL</li>
+                                    <li>Financial Modelling</li>
+                                    <li>Budgeting and Forecast</li>
+                                </ul>
+                            </div>
+                            <div class="skill-category">
+                                <h3>Programming</h3>
+                                <ul>
+                                    <li>Python</li>
+                                    <li>HTML/CSS</li>
+                                </ul>
+                            </div>
+                            <div class="skill-category">
+                                <h3>Enterprise Systems</h3>
+                                <ul>
+                                    <li>SAP</li>
+                                    <li>Database Management</li>
+                                    <li>Process Optimization</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Information -->
+                    <div class="resume-section">
+                        <h2>Additional Information</h2>
+                        <ul class="certifications-list">
+                            <li>Travel Enthusiast</li>
+                            <li>Cricket Team Captain</li>
+                            <li>Hiking and Strength Training</li>
+                            <li>Passionate about trying new food</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Rineesh Reddy Arani. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/rineesh-reddy-arani-/" aria-label="LinkedIn" target="_blank">LinkedIn</a>
+                <a href="mailto:rarani@iu.edu" aria-label="Email">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile navigation toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

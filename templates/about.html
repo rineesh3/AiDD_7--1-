@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Rineesh Reddy Arani</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <h1 class="logo">Rineesh Reddy Arani</h1>
+                <ul class="nav-menu">
+                    <li><a href="{{ url_for('home') }}">Home</a></li>
+                    <li><a href="{{ url_for('about') }}" class="active">About Me</a></li>
+                    <li><a href="{{ url_for('resume') }}">Resume</a></li>
+                    <li><a href="{{ url_for('projects') }}">Projects</a></li>
+                    <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>About Me</h1>
+                <p>Get to know the person behind the portfolio</p>
+            </div>
+        </section>
+
+        <section class="bio-section">
+            <div class="container">
+                <div class="bio-content">
+                    <div class="bio-text">
+                        <h2>My Story</h2>
+                        <p>
+                            Hello! I'm Rineesh Reddy Arani, a passionate graduate student pursuing my Master's 
+                            in Information Systems at Indiana University's Kelley School of Business. My journey 
+                            began with a Bachelor's in Public and Environmental Affairs, focusing on Public 
+                            Finance and Budgeting, which sparked my interest in financial analysis and data-driven decision making.
+                        </p>
+                        <p>
+                            With hands-on experience in finance and operations across various industries including 
+                            construction, pharmaceuticals, and accounting, I've developed strong analytical skills 
+                            and a passion for leveraging technology to solve complex business problems. My work 
+                            has consistently focused on improving efficiency, reducing costs, and enhancing 
+                            forecasting accuracy through data analysis and process optimization.
+                        </p>
+                        <p>
+                            When I'm not studying or working on projects, you'll find me playing cricket as a 
+                            team captain, exploring new places through travel, trying different cuisines, 
+                            or maintaining my fitness through hiking and strength training.
+                        </p>
+                    </div>
+                    <div class="bio-image">
+                        <img src="{{ url_for('static', filename='images/RineeshProf.jpg') }}" alt="Rineesh Reddy Arani - Professional Photo" class="profile-photo" style="width: 100%; max-width: 600px; height: auto;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="interests-section">
+            <div class="container">
+                <h2>My Interests & Hobbies</h2>
+                <div class="interests-grid">
+                    <div class="interest-card">
+                        <div class="interest-icon">💻</div>
+                        <h3>Information Systems</h3>
+                        <p>Designing and implementing systems that streamline business processes and improve organizational efficiency.</p>
+                    </div>
+                    <div class="interest-card">
+                        <div class="interest-icon">🎨</div>
+                        <h3>Financial Analysis</h3>
+                        <p>Analyzing financial data and creating models to support strategic decision-making and forecasting.</p>
+                    </div>
+                    <div class="interest-card">
+                        <div class="interest-icon">📚</div>
+                        <h3>Data Visualization</h3>
+                        <p>Creating compelling dashboards and reports using Tableau and Excel to communicate insights effectively.</p>
+                    </div>
+                    <div class="interest-card">
+                        <div class="interest-icon">🏃‍♂️</div>
+                        <h3>Cricket & Leadership</h3>
+                        <p>Leading cricket teams and developing teamwork, strategy, and leadership skills on the field.</p>
+                    </div>
+                    <div class="interest-card">
+                        <div class="interest-icon">📖</div>
+                        <h3>Process Optimization</h3>
+                        <p>Identifying inefficiencies in business processes and implementing solutions to improve performance.</p>
+                    </div>
+                    <div class="interest-card">
+                        <div class="interest-icon">🌍</div>
+                        <h3>Travel & Food</h3>
+                        <p>Exploring new places and cuisines to broaden my cultural understanding and culinary experiences.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="goals-section">
+            <div class="container">
+                <h2>My Goals & Vision</h2>
+                <div class="goals-content">
+                    <div class="goal-item">
+                        <h3>Professional Goals</h3>
+                        <ul>
+                            <li>Secure a position in management consulting or corporate finance</li>
+                            <li>Apply my information systems knowledge to solve complex business challenges</li>
+                            <li>Continue developing expertise in data analysis and financial modeling</li>
+                            <li>Build a strong professional network in the business and technology sectors</li>
+                        </ul>
+                    </div>
+                    <div class="goal-item">
+                        <h3>Personal Goals</h3>
+                        <ul>
+                            <li>Complete my Master's degree with distinction</li>
+                            <li>Develop advanced skills in Python and SQL</li>
+                            <li>Travel to at least 10 new countries</li>
+                            <li>Continue playing cricket competitively</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Rineesh Reddy Arani. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/rineesh-reddy-arani-/" aria-label="LinkedIn" target="_blank">LinkedIn</a>
+                <a href="mailto:rarani@iu.edu" aria-label="Email">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile navigation toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

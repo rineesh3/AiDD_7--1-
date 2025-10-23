@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You - Rineesh Reddy Arani</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <h1 class="logo">Rineesh Reddy Arani</h1>
+                <ul class="nav-menu">
+                    <li><a href="{{ url_for('home') }}">Home</a></li>
+                    <li><a href="{{ url_for('about') }}">About Me</a></li>
+                    <li><a href="{{ url_for('resume') }}">Resume</a></li>
+                    <li><a href="{{ url_for('projects') }}">Projects</a></li>
+                    <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Thank You!</h1>
+                <p>Your message has been received successfully</p>
+            </div>
+        </section>
+
+        <section class="thank-you-content">
+            <div class="container">
+                <div class="thank-you-card">
+                    <div class="success-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" fill="#28a745" opacity="0.1"/>
+                            <path d="M9 12L11 14L15 10" stroke="#28a745" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    
+                    <h2>Message Received Successfully!</h2>
+                    
+                    <div class="submission-details" id="submissionDetails">
+                        <p class="thank-you-message">
+                            Thank you for reaching out to me! I have received your message and will get back to you 
+                            within 24-48 hours. I appreciate your interest in connecting with me.
+                        </p>
+                        
+                        <div class="submission-info">
+                            <h3>Your Submission Details:</h3>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <strong>Name:</strong>
+                                    <span id="userName">Loading...</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Email:</strong>
+                                    <span id="userEmail">Loading...</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Subject:</strong>
+                                    <span id="userSubject">Loading...</span>
+                                </div>
+                                <div class="info-item full-width">
+                                    <strong>Message:</strong>
+                                    <span id="userMessage">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="next-steps">
+                        <h3>What's Next?</h3>
+                        <ul>
+                            <li>I'll review your message and prepare a thoughtful response</li>
+                            <li>You'll receive an email confirmation at your provided email address</li>
+                            <li>I'll respond to your inquiry within 24-48 hours</li>
+                            <li>Feel free to explore my portfolio while you wait</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <a href="{{ url_for('home') }}" class="btn btn-primary">Back to Home</a>
+                        <a href="{{ url_for('resume') }}" class="btn btn-secondary">View My Resume</a>
+                        <a href="{{ url_for('projects') }}" class="btn btn-secondary">See My Projects</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Information Reminder -->
+        <section class="contact-reminder">
+            <div class="container">
+                <h3>Need to Reach Me Directly?</h3>
+                <div class="quick-contact">
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <a href="mailto:rarani@iu.edu">rarani@iu.edu</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📱</span>
+                        <a href="tel:+18128035370">(812) 803-5370</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">💼</span>
+                        <a href="https://www.linkedin.com/in/rineesh-reddy-arani-/" target="_blank">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Rineesh Reddy Arani. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/rineesh-reddy-arani-/" aria-label="LinkedIn" target="_blank">LinkedIn</a>
+                <a href="mailto:rarani@iu.edu" aria-label="Email">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile navigation toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Load and display form submission data
+        document.addEventListener('DOMContentLoaded', function() {
+            const formData = localStorage.getItem('formSubmission');
+            
+            if (formData) {
+                try {
+                    const data = JSON.parse(formData);
+                    
+                    // Display user information
+                    document.getElementById('userName').textContent = `${data.firstName} ${data.lastName}`;
+                    document.getElementById('userEmail').textContent = data.email;
+                    document.getElementById('userSubject').textContent = data.subject;
+                    document.getElementById('userMessage').textContent = data.message;
+                    
+                    // Clear the stored data after displaying
+                    localStorage.removeItem('formSubmission');
+                } catch (error) {
+                    console.error('Error parsing form data:', error);
+                    // Fallback content if data is corrupted
+                    document.getElementById('submissionDetails').innerHTML = `
+                        <p class="thank-you-message">
+                            Thank you for reaching out to me! I have received your message and will get back to you 
+                            within 24-48 hours. I appreciate your interest in connecting with me.
+                        </p>
+                    `;
+                }
+            } else {
+                // No form data found - redirect to contact page
+                alert('No form submission found. Redirecting to contact page.');
+                window.location.href = "{{ url_for('contact') }}";
+            }
+        });
+    </script>
+
+    <style>
+        /* Thank You Page Specific Styles */
+        .thank-you-content {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+
+        .thank-you-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .success-icon {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .thank-you-card h2 {
+            color: #333;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+
+        .thank-you-message {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .submission-info {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .submission-info h3 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .info-item.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .info-item strong {
+            color: #667eea;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-item span {
+            color: #333;
+            font-size: 1rem;
+            word-break: break-word;
+        }
+
+        .next-steps {
+            background: #e8f4fd;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .next-steps h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .next-steps ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .next-steps li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+            color: #666;
+        }
+
+        .next-steps li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-reminder {
+            padding: 60px 0;
+            background: white;
+            text-align: center;
+        }
+
+        .contact-reminder h3 {
+            color: #333;
+            margin-bottom: 2rem;
+        }
+
+        .quick-contact {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .contact-item a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-item a:hover {
+            color: #764ba2;
+        }
+
+        .contact-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .thank-you-card {
+                padding: 2rem;
+                margin: 0 1rem;
+            }
+
+            .thank-you-card h2 {
+                font-size: 2rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .quick-contact {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</body>
+</html>

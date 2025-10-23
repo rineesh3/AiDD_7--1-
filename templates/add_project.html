@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Project - Rineesh Reddy Arani</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <h1 class="logo">Rineesh Reddy Arani</h1>
+                <ul class="nav-menu">
+                    <li><a href="{{ url_for('home') }}">Home</a></li>
+                    <li><a href="{{ url_for('about') }}">About</a></li>
+                    <li><a href="{{ url_for('resume') }}">Resume</a></li>
+                    <li><a href="{{ url_for('projects') }}">Projects</a></li>
+                    <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Add a New Project</h1>
+                <p>Fill out the form below to add a new project. Place your image in <code>static/images</code> and enter the filename below.</p>
+            </div>
+        </section>
+
+        <section class="projects-content">
+            <div class="container">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                  {% if messages %}
+                    <ul class="flashes">
+                    {% for category, message in messages %}
+                      <li class="flash {{ category }}">{{ message }}</li>
+                    {% endfor %}
+                    </ul>
+                  {% endif %}
+                {% endwith %}
+
+                <form class="add-project-form" action="{{ url_for('add_project') }}" method="POST" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="title">Project Title *</label>
+                        <input type="text" id="title" name="title" required minlength="2">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description *</label>
+                        <textarea id="description" name="description" rows="5" required minlength="10"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image">Project Image</label>
+                        <input type="file" id="image" name="image" accept="image/*">
+                        <small>Upload an image for your project.</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">Add Project</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Rineesh Reddy Arani. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/rineesh-reddy-arani-/" aria-label="LinkedIn" target="_blank">LinkedIn</a>
+                <a href="mailto:rarani@iu.edu" aria-label="Email">Email</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
